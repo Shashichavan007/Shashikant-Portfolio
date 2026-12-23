@@ -1,0 +1,85 @@
+/* Interactive demonstrations: a security channel and real image-processing lab */
+.experiments{padding-top:35px;scroll-margin-top:24px}
+.experiment-deck{border:1px solid #9b80d94c;border-radius:8px;background:#0b0b18;box-shadow:0 0 55px #7957e219,0 24px 80px #0006;overflow:hidden}
+.experiment-tabs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ab96e22b;border-bottom:1px solid #ab96e22b}
+.experiment-tab{display:flex;align-items:center;gap:15px;text-align:left;min-width:0;padding:14px 20px;background:#100f20;position:relative;transition:background .25s}
+.experiment-tab.active{background:linear-gradient(110deg,#312352,#14142a);box-shadow:inset 0 -2px #b7a0ff}
+.experiment-tab:hover{background:#24213e}
+.experiment-tab>span:nth-child(2){display:flex;flex-direction:column;min-width:0;gap:4px}
+.experiment-tab strong{font-size:17px;line-height:1.2;white-space:nowrap}
+.experiment-tab small{font-size:12px;color:#b6b0cc;white-space:normal}
+.experiment-tab-image{flex:none;width:65px;height:47px;border-radius:4px;background-size:cover;background-position:center;border:1px solid #a796f15e}
+.cipher-thumb{background-image:url(assets/cipherlink.webp)}.vision-thumb{background-image:url(assets/attendai.webp)}
+.experiment-tab-arrow{margin-left:auto;color:#9b91c0;font-size:17px}
+.experiment-tab.active .experiment-tab-arrow{color:#dbcbff}
+.experiment-panel{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.93fr);min-height:465px}
+.experiment-panel[hidden]{display:none}
+.experiment-controls{border-left:1px solid #a79ad72a;background:radial-gradient(ellipse at 100% 0,#27203d72,transparent 69%),#10101e;padding:30px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.experiment-controls h3{font-size:31px;letter-spacing:-.04em;color:#f2ebff}
+.experiment-controls>p{font-size:15px;line-height:1.65;color:#c0bad2}
+.experiment-controls>label{font-size:14px;color:#e4dcf5;font-weight:600;margin-top:4px}
+.experiment-controls textarea{width:100%;background:#07091499;border:1px solid #b5a2f349;border-radius:5px;color:#eef0ff;resize:vertical;padding:11px 13px;min-height:70px;font:15px/1.55 var(--font)}
+.cipher-actions,.vision-modes{display:flex;flex-wrap:wrap;gap:8px}
+.exp-button{flex:1;border:1px solid #a899db4a;background:#15152b;border-radius:4px;color:#e7ddff;font-size:14px;font-weight:650;padding:11px 10px;transition:background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.exp-button:hover:not(:disabled),.exp-button.active{background:#392a5c;border-color:#c4abff;box-shadow:0 0 16px #b691ff25}
+.exp-button.solid{color:#101025;background:linear-gradient(110deg,#c7aeff,#83ddf5);border-color:transparent}
+.exp-button.solid:hover{background:linear-gradient(110deg,#ddccff,#b2f1ff);border-color:transparent}
+.exp-button:disabled{opacity:.38;cursor:not-allowed}
+.cipher-output{border:1px solid #9a8ad43b;border-radius:5px;padding:13px;background:#080b17}
+.cipher-output-header{display:flex;justify-content:space-between;gap:12px;color:#afa5cb;font:11px var(--mono);letter-spacing:.035em}
+.cipher-output code{display:block;margin-top:9px;min-height:45px;max-height:86px;overflow:auto;font-size:12px;line-height:1.6;overflow-wrap:anywhere;color:#9edfef;scrollbar-width:thin}
+.cipher-output.tampered{border-color:#fbac776b}.cipher-output.tampered code{color:#ffb78c}
+.cipher-result{border-left:2px solid #9b91f6;padding:10px 13px;color:#c8c5da;background:#c1a8ff0d;font-size:13px;overflow-wrap:anywhere}
+.cipher-result.success{border-color:#79edd7;color:#b5f5e8;background:#75f3c913}
+.cipher-result.error{border-color:#f69a7e;color:#ffccb9;background:#ff937913}
+.experiment-controls .experiment-disclosure{font-size:12px;color:#9f9ab8;line-height:1.6;margin-top:auto}
+.cipher-visual{position:relative;isolation:isolate;min-height:465px;overflow:hidden;background:#0c091c}
+.cipher-art{position:absolute;inset:0;background:linear-gradient(180deg,#080915a8,#130b2d43 43%,#080a16d9),url(assets/cipherlink.webp) center/cover;background-size:cover;opacity:.64;transform:scale(1.02)}
+.cipher-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 48px,#ac8eff09 49px 50px),repeating-linear-gradient(90deg,transparent 0 48px,#ac8eff0b 49px 50px);pointer-events:none}
+.cipher-viz-header{position:absolute;top:19px;left:20px;right:20px;display:flex;justify-content:space-between;gap:5px;z-index:2;font:11px var(--mono);letter-spacing:.07em;color:#bbb4d8}
+.cipher-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cipher-node{position:absolute;top:58%;z-index:2;transform:translate(-50%,-50%);width:111px;padding:13px 7px;text-align:center;border:1px solid #c1b5ff68;background:linear-gradient(145deg,#202942df,#100c27ef);border-radius:6px;box-shadow:0 0 24px #8b87ff3b;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cipher-sender{left:14%}.cipher-receiver{left:86%}
+.cipher-node strong{font-size:14px;line-height:1.2;color:#f0ebff}.cipher-node small{font-size:11px;color:#c5badf}
+.cipher-node-icon{width:27px;height:23px;display:flex;flex-direction:column;justify-content:center;gap:3px;margin-bottom:5px}
+.cipher-node-icon i{height:4px;background:linear-gradient(90deg,#7cebff,#b59aff);border-radius:1px;box-shadow:0 0 8px #9cddff8a}
+.receiver-icon i{background:linear-gradient(90deg,#ad83ff,#d6b1ff)}
+.cipher-viz-bottom{position:absolute;bottom:24px;left:20px;right:20px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px;font:12px var(--mono);color:#ded7f5;text-align:center;background:#0b0d20be;border:1px solid #b6a2e633;border-radius:4px}
+.cipher-packet-key{width:8px;height:8px;flex:none;border-radius:50%;background:#c3a7ff;box-shadow:0 0 12px #c3a7ff}
+.cipher-visual[data-phase="sealed"] .cipher-packet-key,.cipher-visual[data-phase="verified"] .cipher-packet-key{background:#8cf6d7;box-shadow:0 0 12px #8cf6d7}
+.cipher-visual[data-phase="tampered"] .cipher-packet-key,.cipher-visual[data-phase="rejected"] .cipher-packet-key{background:#ffac88;box-shadow:0 0 14px #ffad88}
+.cipher-visual[data-phase="verified"] .cipher-receiver{border-color:#91f5dc;box-shadow:0 0 25px #91f5dc50}
+.cipher-visual[data-phase="rejected"] .cipher-receiver{border-color:#ffab86;box-shadow:0 0 25px #ffab8640}
+.vision-visual{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:450px;background:radial-gradient(ellipse at center,#242358,#090b18 72%);overflow:hidden}
+.vision-image-wrap{--split:50%;position:relative;width:100%;aspect-ratio:1.5;overflow:hidden;isolation:isolate}
+.vision-image-wrap img,.vision-image-wrap canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vision-image-wrap canvas{clip-path:inset(0 0 0 var(--split))}
+.vision-split-line{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#d2c6ff;box-shadow:0 0 12px #baa1ff;z-index:2;pointer-events:none}
+.vision-split-line:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:12px;height:12px;background:#c9b4ff;border:2px solid #100d20;box-shadow:0 0 11px #cbb3ff}
+.vision-tag{font:11px var(--mono);letter-spacing:.08em;padding:7px 9px;position:absolute;top:15px;border:1px solid #b4a1db5c;background:#0b1023d9;border-radius:3px;z-index:3}
+.original-tag{left:15px}.processed-tag{right:15px;color:#91e9ff}
+.vision-scan{position:absolute;inset:0;background:linear-gradient(transparent 48%,#91dfff33 49%,#c4f5ffb8 50%,#91dfff33 51%,transparent 52%);transform:translateY(-100%);animation:vision-scan 5s linear infinite;pointer-events:none;opacity:.6}
+@keyframes vision-scan{0%{transform:translateY(-60%)}100%{transform:translateY(60%)}}
+.vision-viz-footer{padding:16px 20px;display:flex;justify-content:space-between;gap:10px;color:#ada7c7;font:11px var(--mono);border-top:1px solid #a79ad72a}
+.vision-range{display:flex;flex-direction:column;gap:9px;margin-top:7px}
+.vision-range label{display:flex;justify-content:space-between;gap:12px;color:#d7d0e8;font-size:14px}
+.vision-range label span{font:12px var(--mono);color:#b3d4ff}
+.vision-range input[type=range]{accent-color:#b5a0ff;width:100%;margin:0}
+.vision-range input:disabled{opacity:.4}
+.vision-output{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vision-output>div{display:flex;flex-direction:column;background:#080b17;border:1px solid #a79ad72a;border-radius:4px;padding:12px;gap:6px;min-width:0}
+.vision-output span{font-size:12px;color:#bbb5d0}
+.vision-output strong{font-size:24px;color:#d5ecff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.experiments-links{display:flex;gap:15px;align-items:center;justify-content:flex-end;margin-top:17px;font-size:13px;color:#c8b8ff}
+.experiments-links span{width:3px;height:3px;border-radius:50%;background:#9485bc}
+.experiments-links a,.lab-next-link{text-decoration:underline;text-underline-offset:4px}
+.lab-footnote{flex-wrap:wrap}.lab-next-link{color:#d9c3ff;font-weight:650}
+.research-list article{transition:transform .28s,background .28s,border-color .28s;border-left:1px solid transparent}
+.research-list article:hover{transform:translateX(3px);background:#ac8dff0b;border-left-color:#ac8dff8a}
+.project-card .project-actions a,.contact-links a{transition:color .2s,text-shadow .2s}
+.project-card .project-actions a:hover,.contact-links a:hover{color:#d9c6ff;text-shadow:0 0 16px #a18aff99}
+@media(max-width:970px){.experiment-controls{padding:23px}.cipher-node{width:92px}.cipher-sender{left:15%}.cipher-receiver{left:85%}}
+@media(max-width:760px){.experiments{padding-top:25px}.experiment-panel{grid-template-columns:1fr}.experiment-controls{border-left:0;border-top:1px solid #a79ad72a;padding:22px}.cipher-visual{min-height:350px}.vision-visual{min-height:0}.experiment-tab{padding:12px;gap:10px}.experiment-tab-image{width:48px;height:40px}.experiment-tab strong{font-size:15px}.experiment-tab small{font-size:11px}.experiments-links{justify-content:flex-start;flex-wrap:wrap}}
+@media(max-width:460px){.experiment-tab{padding:11px 9px;gap:8px}.experiment-tab-image{width:36px;height:36px}.experiment-tab-arrow{display:none}.cipher-visual{min-height:305px}.cipher-node{width:76px;padding:9px 4px}.cipher-node strong{font-size:12px}.cipher-node small{font-size:10px}.cipher-viz-header{left:12px;right:12px;font-size:9px}.cipher-viz-bottom{font-size:10px;left:12px;right:12px;bottom:14px}.experiment-controls{padding:18px}.experiment-controls h3{font-size:27px}.vision-output strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.vision-scan{animation:none;display:none}.experiment-tab,.exp-button,.research-list article{transition:none}}
+body.motion-paused .vision-scan{animation:none;display:none}
